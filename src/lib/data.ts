@@ -200,7 +200,7 @@ export const SERVICES = [
 export const LOCATION = {
   name: "Ortigas Extension",
   city: "Pasig, Philippines",
-  address: "C5 Road, Brgy. Ugong, Pasig City",
+  address: "Brgy. Rosario, Ortigas Extension, Pasig City",
   coordinates: "14.5925\u00B0 N, 121.1016\u00B0 E",
   lat: 14.5924903,
   lng: 121.101586,
