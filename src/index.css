@@ -1,0 +1,170 @@
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+
+  --color-luxury-black: #1a1a1a;
+  --color-luxury-cream: #f8f5f2;
+  --color-luxury-gold: #c5a059;
+  --color-luxury-gold-deep: #b39049;
+  --color-luxury-ink: #2d2d2d;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-luxury-cream text-luxury-black font-sans antialiased;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevent rogue horizontal scroll on mobile from any oversized child */
+    overflow-x: hidden;
+  }
+
+  /* Larger touch targets for taps on mobile */
+  @media (hover: none) and (pointer: coarse) {
+    a,
+    button {
+      -webkit-tap-highlight-color: rgb(197 160 89 / 0.15);
+    }
+  }
+
+  ::selection {
+    background-color: rgb(197 160 89 / 0.3);
+    color: #1a1a1a;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-serif;
+  }
+
+  /* hide scrollbar but keep functionality (horizontal galleries) */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+/* ---------- Hero gradient overlay: entrance + ambient drift ---------- */
+@keyframes hero-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-overlay-drift {
+  0%,
+  100% {
+    background-position: 50% 0%;
+  }
+  50% {
+    background-position: 50% 28%;
+  }
+}
+
+.hero-overlay {
+  /* gradient is taller than the container so the position can shift */
+  background-size: 100% 200%;
+  background-position: 50% 0%;
+  will-change: opacity, background-position;
+  animation:
+    hero-overlay-in 1.4s ease-out 0.1s both,
+    hero-overlay-drift 16s ease-in-out 1.5s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-overlay {
+    animation: none;
+    background-size: 100% 100%;
+  }
+}
+
+/* ---------- Hero text: soft shadow for legibility over bright imagery ---- */
+.hero-text-shadow {
+  text-shadow: 0 1px 3px rgb(0 0 0 / 0.4), 0 0 1px rgb(0 0 0 / 0.25);
+}
+
+.hero-text-shadow-strong {
+  text-shadow:
+    0 2px 14px rgb(0 0 0 / 0.45),
+    0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+/* ---------- Dossier modal: backdrop fade + panel rise ---------- */
+@keyframes dossier-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes dossier-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dossier-backdrop {
+  animation: dossier-backdrop-in 220ms ease-out both;
+}
+
+.dossier-panel {
+  animation: dossier-panel-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) 40ms both;
+  transform-origin: center bottom;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dossier-backdrop,
+  .dossier-panel {
+    animation: none;
+  }
+}
+
+/* ---------- Contact dropdown: smooth expand via CSS-grid trick ----- */
+.contact-menu-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 280ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 200ms ease-out;
+}
+
+.contact-menu-wrap[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.contact-menu-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-menu-wrap {
+    transition: opacity 100ms ease;
+  }
+}
